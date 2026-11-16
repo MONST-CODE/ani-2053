@@ -1,0 +1,5 @@
+Le signe que j'ai changé : Dans la copie de NkRefView.h uniquement, j'ai remplacé le signe + par - dans le calcul de PixelToWorld pour la coordonnée x : center.x + (pixel.x - viewport.x * 0.5f) / zoom est devenu center.x - (pixel.x - viewport.x * 0.5f) / zoom. L'en-tête original du dépôt n'a pas été modifié.
+
+Le test qui est tombé : aller_retour et point_fixe échouent. La conversion pixel-vers-monde n'est plus l'inverse de monde-vers-pixel sur l'axe x ; le point monde ancré sous le curseur n'est plus conservé lors du zoom.
+
+Un test qui n'a rien vu : bornes, grille et origine restent OK. Ils vérifient respectivement les limites numériques du zoom, l'évolution du pas de grille et la remise à zéro ; aucun ne contrôle à lui seul le signe de la conversion PixelToWorld.
