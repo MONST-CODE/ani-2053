@@ -1,0 +1,11 @@
+Le protocole :
+À compléter après les six exécutions réelles de mesure.cpp sur la machine de dépôt : modèle du processeur, mémoire, système, compilateur, configuration Debug, commit de Nkentseu et commandes exactes. Chaque ligne est la moyenne de vingt appels ; les six mesures ne doivent pas être remplacées par des estimations.
+
+L'écart entre mes trois mesures :
+À calculer à partir des trois temps d'écriture et des trois temps de lecture, séparément pour 50 et 200 images. Indiquer le minimum, le maximum et l'écart maximum-minimum.
+
+Ce que coûtent quatre fois plus d'images :
+Comparer les temps moyens à 50 et 200 images, ainsi que les tailles exactes de 51832 et 207232 octets. Distinguer le facteur mesuré sur cette machine d'une généralisation à d'autres machines.
+
+Ce qui deviendrait limitant en premier :
+À argumenter à partir des temps obtenus. Le test ne mesure que la sérialisation et la désérialisation en mémoire ; il ne mesure ni le décodage des images, ni l'envoi GPU, ni l'affichage, ni les accès au disque. Toute conclusion sur ces postes doit donc être présentée comme une hypothèse.

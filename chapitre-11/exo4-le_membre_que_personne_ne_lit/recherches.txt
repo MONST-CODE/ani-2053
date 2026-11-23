@@ -1,0 +1,43 @@
+commit : 83b50fa
+
+Les miroirs :
+Commande : git grep -n GetFlipX -- Kernel/
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:82:			bool GetFlipX() const;
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.cpp:51:		bool NkSprite::GetFlipX() const {
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Batch/NkBatchRenderer2D.cpp:623:			if (sprite.GetFlipX()) {
+
+Commande : git grep -n GetFlipY -- Kernel/
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.h:83:			bool GetFlipY() const;
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkSprite.cpp:55:		bool NkSprite::GetFlipY() const {
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Batch/NkBatchRenderer2D.cpp:628:			if (sprite.GetFlipY()) {
+
+Membre 1 :
+Commande : git grep -n 'sourcePath' -- Applications/NkRef/src/NkRef/
+Applications/NkRef/src/NkRef/NkRefBoard.h:44:			NkString sourcePath; ///< vide = collée du presse-papiers (Étape 2 : octets embarqués)
+Applications/NkRef/src/NkRef/NkRefBoard.h:65:			uint32 AddItem(const NkVec2f &worldPos, uint32 texW, uint32 texH, const NkString &sourcePath) {
+Applications/NkRef/src/NkRef/NkRefBoard.h:71:				it.sourcePath = sourcePath;
+Conclusion de recherche : aucun lecteur du champ it.sourcePath dans NkRefBoard.h, NkRefFile.h ou main.cpp.
+
+Membre 2 :
+Commande : git grep -n -E '\.id|->id' -- Applications/NkRef/src/NkRef/
+Applications/NkRef/src/NkRef/NkRefBoard.h:67:				it.id = mNextId++;
+Applications/NkRef/src/NkRef/NkRefBoard.h:73:				return it.id;
+main.cpp appelle AddItem aux lignes 646 et 688 sans récupérer sa valeur de retour. NkRefFile.h n'écrit pas l'identifiant.
+
+Membre 3 :
+Commande : git grep -n 'GetFilter(' -- Kernel/
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkTexture.h:72:			NkTextureFilter GetFilter() const {
+Aucun appelant dans le dépôt.
+
+Commande : git grep -n 'GetWrap(' -- Kernel/
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkTexture.h:76:			NkTextureWrap GetWrap() const {
+Aucun appelant dans le dépôt.
+
+Recherche complémentaire : git grep -n 'GetWrap(' -- Kernel/
+Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkTexture.h:76:			NkTextureWrap GetWrap() const {
+Aucun appelant dans le dépôt ; ce résultat confirme le même type de dette que GetFilter, mais GetWrap n'est pas l'un des trois blocs retenus.
+
+Commande : git grep -n 'AddItem(' -- Applications/NkRef/src/NkRef/main.cpp
+Applications/NkRef/src/NkRef/main.cpp:646:		board.AddItem(world, w, h, NkString(path));
+Applications/NkRef/src/NkRef/main.cpp:688:		board.AddItem(world, clip.width, clip.height, NkString());
+Les deux valeurs de retour sont ignorées : aucun appelant ne récupère l'identifiant renvoyé.

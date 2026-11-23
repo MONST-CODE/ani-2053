@@ -1,0 +1,20 @@
+Membre : NkRefItem::sourcePath
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:71
+Lu par : personne dans Applications/NkRef/src/NkRef/
+Verdict : inutile
+Preuve : Le champ reçoit le chemin à l'ajout, mais aucun code de NkRef ne le relit. La sauvegarde embarque les octets originaux par l'intermédiaire de NkRefFileImage ; le chemin conservé dans l'item ne participe donc pas au fonctionnement actuel.
+
+Membre : NkRefItem::id
+Écrit dans : Applications/NkRef/src/NkRef/NkRefBoard.h:67
+Lu par : personne après le retour de AddItem
+Verdict : inutile
+Preuve : Un identifiant est créé et renvoyé, mais les deux appels à AddItem dans main.cpp (lignes 646 et 688) ignorent ce retour. Le format ne sérialise pas id : l'application ne dispose donc pas d'une identité stable qu'elle exploite pour retrouver une image après une réorganisation.
+
+Membre : NkTexture::GetFilter()
+Écrit dans : Kernel/Runtime/NKCanvas/src/NKCanvas/Renderer/Resources/NkTexture.h:72
+Lu par : personne ; git grep ne trouve que la définition de l'accesseur
+Verdict : inutile
+Preuve : L'accesseur renvoie mFilter, mais aucun appelant du dépôt ne consomme son résultat. SetFilter applique déjà le réglage au backend ; le getter n'a donc pas d'utilisateur actuel.
+
+Ce que la lecture seule n'aurait pas montré :
+Lire les déclarations permet de croire que sourcePath et id sont des informations utilisées, et que GetFilter fournit une information consommée. La recherche des lecteurs montre que ces valeurs ne participent pas aux chemins d'exécution actuels. Elle montre aussi que les miroirs sont maintenant lus par NkBatchRenderer2D : le défaut historique a un lecteur dans le commit examiné, même si seule une exécution visuelle peut confirmer le rendu final.

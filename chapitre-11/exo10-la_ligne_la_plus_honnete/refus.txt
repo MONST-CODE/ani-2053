@@ -1,0 +1,7 @@
+La ligne refusée : reassignation-raccourcis
+
+Ma défense :
+Je ne retiens pas la réassignation des touches dans cette échéance. Les raccourcis actuels sont déjà affichés, tandis que les actions importantes ne peuvent pas toutes être annulées. Je préfère d'abord rendre l'annulation générale sûre et vérifiable.
+
+Ce que je propose à la place :
+Conserver la liste des raccourcis actuelle et ajouter une aide courte dans les réglages, puis réexaminer leur personnalisation après la mise en place d'une annulation fiable.

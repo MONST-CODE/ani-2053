@@ -1,0 +1,9 @@
+8
+annulation-complete 5 5 SUPPOSEE MANQUE
+sauvegarde-auto 4 4 SUPPOSEE MANQUE
+recherche-images 3 4 SUPPOSEE MANQUE
+selecteur-couleurs 2 3 SUPPOSEE MANQUE
+reassignation-raccourcis 2 4 SUPPOSEE MANQUE
+tests-annulation 1 2 SUPPOSEE SOCLE annulation-complete
+historique-planche 3 5 SUPPOSEE MANQUE
+recherche-doublons 2 3 SUPPOSEE MANQUE

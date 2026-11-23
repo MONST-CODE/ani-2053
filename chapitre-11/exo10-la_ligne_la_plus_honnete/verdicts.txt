@@ -1,0 +1,9 @@
+MAINTENANT tests-annulation SUPPOSEE
+DECOUPER annulation-complete SUPPOSEE
+DECOUPER sauvegarde-auto SUPPOSEE
+DECOUPER recherche-images SUPPOSEE
+DECOUPER historique-planche SUPPOSEE
+ON_NE_LE_FAIT_PAS selecteur-couleurs SUPPOSEE
+ON_NE_LE_FAIT_PAS recherche-doublons SUPPOSEE
+ON_NE_LE_FAIT_PAS reassignation-raccourcis SUPPOSEE
+VERDICT HONNETE

@@ -1,0 +1,8 @@
+Cinquante :
+images : 50, octets : 51832, ecrire : A_COMPLETER ms, relire : A_COMPLETER ms
+images : 50, octets : 51832, ecrire : A_COMPLETER ms, relire : A_COMPLETER ms
+images : 50, octets : 51832, ecrire : A_COMPLETER ms, relire : A_COMPLETER ms
+Deux cents :
+images : 200, octets : 207232, ecrire : A_COMPLETER ms, relire : A_COMPLETER ms
+images : 200, octets : 207232, ecrire : A_COMPLETER ms, relire : A_COMPLETER ms
+images : 200, octets : 207232, ecrire : A_COMPLETER ms, relire : A_COMPLETER ms
