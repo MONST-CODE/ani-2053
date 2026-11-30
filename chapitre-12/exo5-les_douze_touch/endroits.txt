@@ -1,0 +1,26 @@
+main.cpp:695 ajout-fichier ETOILE
+main.cpp:737 ajout-presse-papiers ETOILE
+main.cpp:774 suppression ETOILE
+main.cpp:807 profondeur ETOILE
+main.cpp:1282 deplacement-echelle-rotation-trait ETOILE
+main.cpp:1353 miroir-X ETOILE
+main.cpp:1356 miroir-Y ETOILE
+main.cpp:1381 rangement-clavier ETOILE
+main.cpp:1461 rangement-agent ETOILE
+main.cpp:1537 rangement-panneau ETOILE
+main.cpp:1571 annulation-trait ETOILE
+main.cpp:1575 effacement-traits ETOILE
+main.cpp:1582 opacite-panneau ETOILE
+main.cpp:1584 miroir-X-panneau ETOILE
+main.cpp:1586 miroir-Y-panneau ETOILE
+main.cpp:1721 rangement-menu ETOILE
+main.cpp:1805 opacite-menu ETOILE
+main.cpp:1807 miroir-X-menu ETOILE
+main.cpp:1809 miroir-Y-menu ETOILE
+main.cpp:1050 ouverture SANS_ETOILE
+main.cpp:1299 camera-pan SANS_ETOILE
+
+Le treizième : main.cpp:1299 camera-pan
+Comment je l'ai trouvé : NkRefSerialize reçoit `view` à la ligne 965. Le pan modifie `view` à la ligne 1299, mais cette action n'allume pas `boardDirty` ; le zoom à la ligne 1152 et les crochets d'agent aux lignes 1445-1447 ont le même problème de suivi. Ce n'est donc pas un détail d'affichage : la position et le zoom de la vue sont sérialisés dans le fichier.
+
+Ce que l'étoile change au branchement : les 19 affectations `boardDirty = true` visibles au commit épinglé se regroupent autour des douze genres de changement annoncés ; les chemins d'entrée (clavier, panneau, menu et agent) peuvent multiplier les points de notification. Touch doit être appelé à la frontière logique de chaque modification, sans compter plusieurs fois le même geste. L'ouverture réussie remplace la planche par un état déjà enregistré : elle doit établir un état propre (`Saved`/réinitialisation), pas provoquer un nouveau secours. La caméra, le thème et la grille font aussi partie du format : l'étoile actuelle ne voit pas leurs changements, alors qu'ils modifient le prochain fichier sauvegardé.

@@ -1,0 +1,70 @@
+commit : aca3850
+Source : Rihen-Universe/Nkentseu, branche main, commit aca385014be84a9f11f9b4074071377fa6240da6 (2026-11-28).
+Le fichier Applications/NkRef/src/NkRef/main.cpp de ce commit a 2245 lignes.
+
+Les appels :
+Commande de recherche équivalente : grep -nE 'board\.(AddItem|MoveSelected|MirrorSelected|RemoveSelected|RaiseActive|Pack|BeginStroke|AppendStrokePoint|UndoStroke|ClearStrokes)\(' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+692: board.AddItem(world, w, h, NkString(path));
+734: board.AddItem(world, clip.width, clip.height, NkString());
+761: board.MoveSelected({dx / view.zoom, dy / view.zoom});
+766: board.RemoveSelected(removed);
+799: const int32 other = board.RaiseActive(up);
+1209: board.BeginStroke(penR, penG, penB, penWidthPx / view.zoom, w);
+1304: board.AppendStrokePoint(view.PixelToWorld({px, py}, vp), 2.0f / view.zoom);
+1352: board.MirrorSelected(true);
+1355: board.MirrorSelected(false);
+1380: board.Pack(16.0f);
+1460: board.Pack(16.0f);
+1536: board.Pack(16.0f);
+1570: board.UndoStroke();
+1574: board.ClearStrokes();
+1720: board.Pack(16.0f);
+
+Commande de recherche équivalente pour les modifications directes : grep -nE 'it\.(scale|rotationDeg|opacity)|mirrorX|mirrorY|openBoardFrom|view\.(PanByPixels|ZoomAtPixel|Reset)' Applications/NkRef/src/NkRef/main.cpp
+Extraits pertinents :
+1005: auto openBoardFrom = [&](const NkString &path) -> bool {
+1152: view.ZoomAtPixel(factor, {wx, wy}, vp);
+1299: view.PanByPixels(dx, dy);
+1323: it.scale = s;
+1338: it.rotationDeg = rot;
+1432: view.Reset();
+1445: view.PanByPixels(agent.panDx, agent.panDy);
+1447: view.ZoomAtPixel(agent.zoomFactor, {agent.zoomPx, agent.zoomPy}, vp);
+1581: if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+1583: if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+1585: if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+1804: if (nkgui::SliderFloat(gui, "Opacite", it.opacity, 0.05f, 1.0f))
+1806: if (nkgui::Checkbox(gui, "Miroir X (X)", it.mirrorX))
+1808: if (nkgui::Checkbox(gui, "Miroir Y (Y)", it.mirrorY))
+
+Ce que le fichier garde :
+Commande : grep -n 'NkRefSerialize(' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+965: nkref::NkRefSerialize(out, board, imgs.Data(), view, darkTheme, showGrid);
+Les arguments montrent que le fichier garde le modèle board, les octets images imgs, la vue view, le thème darkTheme et la grille showGrid.
+
+L'étoile :
+Commande : grep -n 'boardDirty = true' Applications/NkRef/src/NkRef/main.cpp
+Sortie :
+695: boardDirty = true;
+737: boardDirty = true;
+774: boardDirty = true;
+807: boardDirty = true;
+1282: boardDirty = true;
+1353: boardDirty = true;
+1356: boardDirty = true;
+1381: boardDirty = true;
+1461: boardDirty = true;
+1537: boardDirty = true;
+1571: boardDirty = true;
+1575: boardDirty = true;
+1582: boardDirty = true;
+1584: boardDirty = true;
+1586: boardDirty = true;
+1721: boardDirty = true;
+1805: boardDirty = true;
+1807: boardDirty = true;
+1809: boardDirty = true;
+
+Note de méthode : les numéros et extraits ci-dessus proviennent de la lecture du fichier public au commit épinglé et d'une extraction des lignes. Le clone local complet n'a pas pu être installé dans cet environnement (résolution DNS bloquée) ; les commandes grep sont fournies pour reproduire la recherche dans ton checkout local.

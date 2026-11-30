@@ -1,0 +1,11 @@
+1 sans_modification OK
+2 avant_intervalle OK
+3 a_intervalle OK
+4 apres_sauvegarde_pas_de_repetition OK
+5 premiere_modification_apres_longue_attente OK
+6 saved_annule_attente OK
+7 secours_distinct_du_document OK
+8 secours_a_cote_du_document OK
+9 secours_planche_sans_nom OK
+10 delta_negatif_ignore OK
+TOUS LES TESTS PASSENT

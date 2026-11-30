@@ -1,0 +1,5 @@
+Le dixième test : Avec un intervalle de 10 secondes, je marque une modification, puis j'appelle Tick(-5). Cet appel ne doit ni déclencher une sauvegarde ni faire reculer le temps logique. Après Tick(9), la sauvegarde doit encore être refusée ; après Tick(1), elle doit être demandée exactement à la frontière des 10 secondes. Les neuf tests précédents ne couvrent aucun delta négatif.
+
+Il passait du premier coup : oui
+
+La décision : Le code avait la bonne règle : seuls les deltas strictement positifs font avancer le temps logique. Le dixième test passe sans correction. Accepter un delta négatif aurait retardé une sauvegarde, voire rendu le comportement dépendant d'un appelant qui fournit un dt invalide ; l'ignorer est une règle défensive explicite.
