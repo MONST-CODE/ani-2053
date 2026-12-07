@@ -1,0 +1,9 @@
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:19 NkNoopCameraBackend::SetHotPlugCallback JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h:35 NkNoopCameraBackend::SetFrameCallback JUSTIFIEE COMMENTEE
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:397 DistortionEffect::Reset JUSTIFIEE MUETTE
+Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h:400 DistortionEffect::OnSampleRateChanged JUSTIFIEE MUETTE
+Kernel/System/NKStream/src/NKStream/NkBinaryStream.h:40 NkBinaryStream::Close SUSPECTE COMMENTEE
+
+La plus suspecte : NkBinaryStream::Close — l'interface NkStream promet une opération Close distincte de IsOpen. Ici, Close ne modifie aucun état et IsOpen retourne toujours true ; le flux demeure donc ouvert après une demande de fermeture. Le commentaire « Ne libère pas la mémoire » explique pourquoi le buffer n'est pas libéré, mais pas pourquoi l'état du flux ne change jamais.
+
+Ce que j'ai lu pour trancher : NKICameraBackend.h et NkNoopCameraBackend.h pour le contrat et le backend sans matériel ; NkAudioEffects.h, notamment les membres de DistortionEffect, pour vérifier qu'il ne conserve ni historique de signal ni fréquence d'échantillonnage ; NkStream.h et NkBinaryStream.h pour comparer Close, IsOpen, le stockage du buffer et sa libération dans le destructeur. Les cinq corps ont été lus dans le dépôt Nkentseu au commit 6498b8f.

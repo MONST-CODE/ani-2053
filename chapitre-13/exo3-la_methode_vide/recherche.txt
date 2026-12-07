@@ -1,0 +1,11 @@
+commit : 6498b8f
+
+La commande :
+git grep -l -I -e override -- \
+  Kernel/Runtime/NKCamera/src/NKCamera/Backend/NkNoopCameraBackend.h \
+  Kernel/Runtime/NKAudio/src/NKAudio/NkAudioEffects.h \
+  Kernel/System/NKStream/src/NKStream/NkBinaryStream.h |
+python3 -c 'import pathlib,re,sys; pattern=re.compile(r"\b[A-Za-z_]\w*\s*\([^;{}]*\)\s*override\s*\{\s*(?:(?://[^\n]*|/\*.*?\*/)\s*)*\}",re.S); files=[pathlib.Path(p.strip()) for p in sys.stdin if p.strip()]; hits=[(p,m) for p in files for m in pattern.finditer(p.read_text(encoding="utf-8",errors="replace"))]; print("Le nombre trouvé :",len(hits)); [print(str(p)+":"+str(p.read_text(encoding="utf-8",errors="replace")[:m.start()].count("\n")+1)) for p,m in hits]'
+
+Le nombre trouvé : 7
+Portée du comptage : trois fichiers ciblés dans le dépôt Nkentseu, au commit indiqué. Ce n'est pas un inventaire exhaustif de tous les corps vides du dépôt.

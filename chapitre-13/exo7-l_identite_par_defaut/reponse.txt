@@ -1,0 +1,6 @@
+L'identité est-elle exacte : non
+Ce que le test autorise : Pour les quatre tailles et le viewport plein cadre testés, la projection par défaut est une identité à moins de 0,001 pixel. Les écarts maximaux mesurés sont compris entre 3,05175781e-05 et 0,000122070312 pixel. La tolérance retenue est strictement inférieure à 0,001 pixel.
+Ce que le test ne prouve pas : Il ne démontre pas une égalité mathématique exacte en float32, ni le comportement de tous les dorsaux graphiques, des viewports partiels, des rotations ou de toutes les dimensions possibles. Le témoin zoomé confirme que le test détecte une projection non identitaire.
+
+Avertissements du fichier moteur : trois avertissements à la compilation de NkRenderer2DTypes.cpp — les variables half_w et half_h sont inutilisées, ainsi que la fonction statique MatIdentity. Le fichier du moteur a été laissé inchangé.
+Méthode de vérification : le corps de NkView2D::ToProjectionMatrix a été repris à l'identique depuis le commit 6498b8f et exécuté avec des adaptateurs minimaux pour les types NKCore/NKMath. Ce résultat n'est pas un build natif complet de Nkentseu avec Jenga.

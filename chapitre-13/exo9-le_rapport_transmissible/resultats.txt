@@ -1,0 +1,3 @@
+EXECUTION NATIVE NON EFFECTUEE : Jenga et les bibliotheques Nkentseu ne sont pas disponibles dans l'environnement de verification. Les ordres ci-dessous sont des predictions deduites du code source au commit 6498b8f ; ce ne sont pas des sorties mesurees du temoin.
+basse soumise en premier : obtenu basse puis haute, attendu haute puis basse ECHEC (prediction source)
+haute soumise en premier : obtenu haute puis basse, attendu haute puis basse OK (prediction source)

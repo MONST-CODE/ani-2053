@@ -1,0 +1,11 @@
+commit : 6498b8f
+
+Le symptôme : L'en-tête de NkThreadPool annonce que les tâches de priorité haute sont traitées avant les tâches de priorité basse. Le corps actuel de EnqueuePriority indique toutefois que la priorité est ignorée et délègue directement à Enqueue.
+
+Le témoin : Le programme temoin.cpp utilise un pool d'un seul ouvrier. Sa première tâche attend un NkSemaphore initialisé à zéro ; le programme attend la confirmation que l'ouvrier est bloqué, soumet ensuite une tâche basse et une tâche haute, libère le sémaphore et attend Join(). Il recommence avec l'ordre de soumission inversé. Le témoin compte 36 lignes, includes compris.
+
+Ce que j'ai éliminé : Le parallélisme entre plusieurs ouvriers et le démarrage anticipé des deux tâches. L'unique ouvrier reste bloqué jusqu'à ce que les deux soumissions soient terminées ; l'ordre observé ne dépend donc pas d'une course entre plusieurs tâches actives.
+
+Ce que je soupçonne : Au commit 6498b8f, EnqueuePriority appelle Enqueue sans transmettre ni enregistrer la priorité. Enqueue place la tâche dans mQueue ; WorkerLoop retire ensuite mQueue.Front(). Cette file FIFO explique l'ordre d'arrivée prédit : basse puis haute lorsque la basse est soumise d'abord, et haute puis basse dans l'essai inverse. L'en-tête documente lui-même ce stub comme une extension future.
+
+Ce que je n'ai pas vérifié : Je n'ai pas pu construire ni exécuter ce témoin avec les bibliothèques réelles. Jenga n'est pas installé dans l'environnement et le clone du dépôt a échoué faute de résolution DNS vers github.com. Les deux ordres indiqués dans resultats.txt sont donc des prédictions vérifiables à partir du code, pas des mesures d'exécution. Je n'ai pas testé les effets de la priorité sur les files locales, les affinités CPU ou les charges multi-ouvriers.
