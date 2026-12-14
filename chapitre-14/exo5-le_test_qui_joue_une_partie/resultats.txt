@@ -1,0 +1,6 @@
+EXECUTION NATIVE NON EFFECTUEE
+Le témoin test_partie.cpp (28 lignes) est écrit contre Applications/NkDames/src/Dames/NkDamesRegles.h et joue le premier coup de CoupsLegaux à chaque tour. Aucun nombre de coups, compte de pièces ou gagnant n'est inventé ici : le binaire de ce témoin n'a pas été exécuté contre le checkout natif complet dans cet environnement.
+
+Commande à lancer depuis la racine Nkentseu :
+clang++ -std=c++17 -Wall -I Applications/NkDames/src -I Kernel/Foundation/NKContainers/src -I Kernel/Foundation/NKCore/src -I Kernel/Foundation/NKMemory/src -I Kernel/Foundation/NKPlatform/src -I Kernel/Foundation/NKMemory/pch test_partie.cpp Applications/NkDames/src/Dames/NkDamesRegles.cpp $(git ls-files 'Kernel/Foundation/NKPlatform/src/*.cpp' 'Kernel/Foundation/NKCore/src/*.cpp' 'Kernel/Foundation/NKMemory/src/*.cpp') -o test_partie
+./test_partie

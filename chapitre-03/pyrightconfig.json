@@ -15,8 +15,8 @@
     "reportUndefinedVariable": "warning",
     "reportWildcardImportFromLibrary": "none",
     "extraPaths": [
-        "C:/msys64/ucrt64/lib/python3.14/site-packages",
+        "C:/Users/CEO BRUNO ZAMBA/Desktop/Jenga",
         ".jenga-typings"
     ],
-    "_jengaIdeConfigVersion": "92f59198183510f5"
+    "_jengaIdeConfigVersion": "252843f91d65c2b9"
 }

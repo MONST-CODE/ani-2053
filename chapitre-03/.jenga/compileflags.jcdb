@@ -1,0 +1,35 @@
+# jcdb/1  Jenga Compilation DataBase
+compiler	C:/Users/CEO BRUNO ZAMBA/AppData/Local/Programs/NKCode/tools/compilers/llvm-mingw/bin/x86_64-w64-mingw32-clang++.exe
+msvc	0
+project	LaFenetreNue
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo1-la_fenetre_nue
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
+project	exo2
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo2-les_sept_droits
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
+project	LesBorneS
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo3-les_bornes
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
+project	L'Asterice
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo5-le_titre_qui_informe
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
+project	2fenetres
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo11-deux_fenetres
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
+project	EXO4
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo4-le_facteur_d_echelle
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
+project	EXO9
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo9-les_quatre_dialogues
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
+project	EXO10
+dir	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\exo10-la_fenetre_sans_bordure
+std	c++17
+inc	C:\Users\CEO BRUNO ZAMBA\Desktop\ani-2053\chapitre-03\BRUNO\include
