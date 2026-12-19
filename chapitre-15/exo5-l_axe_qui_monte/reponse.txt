@@ -1,0 +1,4 @@
+commit : 3073f08 (3073f0894fcfcd97aa40082f435b20ea1a889c64)
+La conversion : pour un fichier annoncé Z_UP, le chargeur remplace chaque position (x, y, z) par (x, z, -y). Ici, les sommets deviennent (0, 0, 0), (1, 0, 0) et (0, 2, 0). Le fichier Y_UP garde les coordonnées d'origine.
+Le symptome : sans cette conversion, un modèle dont la hauteur est portée par Z arrive avec sa hauteur sur l'axe Z alors que la scène attend Y. Le triangle « debout » dans le fichier se retrouve couché dans le repère du moteur : il a subi un quart de tour autour de l'axe X.
+Sans lire le fichier : sur une capture, on vérifie quelle direction correspond au haut de l'objet. Une hauteur qui s'étend selon Z plutôt que Y, ou un objet couché alors que sa géométrie est correcte, indique un axe montant non converti. Une capture seule ne permet toutefois pas d'identifier avec certitude la cause : il faut la confronter à la convention du fichier et au contrat du chargeur.
