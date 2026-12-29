@@ -1,0 +1,11 @@
+NkGraph Studio — éditeur visuel de graphes
+1. Double-cliquez sur le nom du projet pour l'ouvrir.
+2. Cliquez sur « Nouveau » pour créer une page vide.
+3. Glissez un bloc depuis la liste vers la page.
+4. Cliquez sur un bloc pour voir ses entrées et ses sorties.
+5. Glissez un fil du rond de sortie d’un bloc jusqu’au rond d’entrée d’un autre bloc.
+6. Déplacez un bloc en le faisant glisser vers un nouvel endroit.
+7. Appuyez sur la touche Suppr pour enlever le bloc choisi.
+8. Appuyez sur Ctrl+Z pour revenir sur votre dernière action.
+9. Cliquez sur « Enregistrer » pour garder votre travail.
+10. Ouvrez « Aide » pour retrouver les explications et les exemples.

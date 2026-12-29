@@ -1,0 +1,5 @@
+commit : 099fe2b9671dc92fd0aa24db2d82f1679de87d5c
+Ou cela s'arrete : VALIDATION
+La ligne : Kernel/Runtime/NKGraph/src/NKGraph/NkNodeGraph.inl:579 — contrôle de compatibilité des types dans Connect. Le type de sortie reel n'est pas accepté par l'entrée texte tant qu'une conversion dirigée n'a pas été déclarée.
+Le temoin : première tentative attendue : lien execution = ok ; lien données = type-incompatible ; BuildPlan peut construire le plan, mais l'entrée texte reste sans source ; through the graph = 0 ; the node alone = 5. Après graph.AllowConversion(reel, texte) avant Connect : lien données = ok ; le plan contient la dépendance ; after the fix = 5. Ces valeurs doivent être confirmées en exécutant le programme contre le commit indiqué.
+Ce que le projet devra faire : définir explicitement les conversions autorisées dans chaque consommateur et fournir l'évaluation des nœuds métier. Le cœur ne doit ni inventer la conversion ni décider comment une valeur est calculée.

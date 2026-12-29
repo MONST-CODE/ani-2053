@@ -1,0 +1,14 @@
+Première tentative :
+lien execution : ok
+lien donnees : type-incompatible
+plan : ok ; etapes=3
+through the graph : 0.0
+the node alone : 5.0
+
+Apres correction (graph.AllowConversion(reel, texte)) :
+lien execution : ok
+lien donnees : ok
+plan : ok ; etapes=3
+through the graph : 5.0
+the node alone : 5.0
+after the fix : 5.0

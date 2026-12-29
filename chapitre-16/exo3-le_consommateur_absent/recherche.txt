@@ -1,0 +1,17 @@
+commit : 099fe2b9671dc92fd0aa24db2d82f1679de87d5c
+La commande des inclusions : git grep -n '#include "NKGraph/NkGraphDocument.h"' -- '*.h' '*.hpp' '*.inl' '*.cpp'
+Hors du dossier : A_COMPLETER_PAR_EXECUTION_LOCALE
+Dont du code : A_COMPLETER_PAR_EXECUTION_LOCALE
+Ceux qui l'emploient : A_COMPLETER_PAR_EXECUTION_LOCALE
+Fichiers concernés vérifiés dans le dépôt :
+- Kernel/Runtime/NKGraph/src/NKGraph/NkGraphGroup.h — en-tête de bibliothèque du cœur ; inclut NkGraphDocument pour exposer les opérations de groupe. Aucun emploi de NkEvalPlan ou appel BuildPlan relevé dans cet en-tête.
+- Kernel/Runtime/NKRenderer/src/NKRenderer/Materials/Graph/NkMatGraphTypes.h — en-tête de bibliothèque métier ; inclut NkGraphDocument pour les types de groupes. Aucun emploi de NkEvalPlan ou appel BuildPlan relevé dans cet en-tête.
+- Docs/exemples/Runtime/NKGraph/document_et_plan.cpp — exemple documentaire ; déclaration NkEvalPlan et appel doc.BuildPlan(plan), mais ce n'est pas un consommateur applicatif.
+- Kernel/Runtime/NKGraph/tests/measure_groups.cpp — banc d'essai ; déclaration NkEvalPlan et appels doc.BuildPlan(plan), mais un banc ne compte pas comme consommateur.
+- Kernel/Runtime/NKGraph/tests/mesure_malformee.cpp — banc d'essai ; inclusion seulement à ce stade.
+- Kernel/Runtime/NKGraph/tests/measure_unknown_directive.cpp — banc d'essai ; inclusion seulement à ce stade.
+
+La commande de la definition : git grep -n 'BuildPlan' -- ':!*.md' ':!*.json'
+La definition : Kernel/Runtime/NKGraph/src/NKGraph/NkGraphDocument.inl:382
+Appels hors des bancs : A_COMPLETER_PAR_EXECUTION_LOCALE
+Mon verdict : A_COMPLETER_APRES_COMPTAGE_EXHAUSTIF. L'en-tête déclare BuildPlan dans NkGraphDocument.h:215 et sa définition inline existe dans NkGraphDocument.inl:382. L'appel trouvé dans l'exemple ne constitue pas un consommateur produit ; le banc d'essai ne compte pas. Le verdict SANS_CONSOMMATEUR ou CONSOMME doit être choisi après vérification de tous les appels du dépôt au commit cité.
